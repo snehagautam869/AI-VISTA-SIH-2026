@@ -1,10 +1,10 @@
 {
   "step": "8",
   "title": "AI-VISTA Performance Telemetry & Evaluation Report",
-  "generated_at_utc": "2026-09-13T03:49:55.844703+00:00",
+  "generated_at_utc": "2026-11-26T17:08:31.017315+00:00",
   "configuration": {
     "trajectory_mode": "circular",
-    "requested_max_frames": 100,
+    "requested_max_frames": 300,
     "world_size": [
       2000,
       2000
@@ -32,19 +32,19 @@
     "controller": "ServoController + PIDController (pan/tilt)"
   },
   "metrics": {
-    "total_frames": 100,
-    "total_simulation_duration_s": 3.3333,
-    "total_wall_duration_s": 0.043627,
-    "average_fps": 2292.1324,
-    "average_frame_time_ms": 0.4363,
-    "average_tracking_error_px": 39.324,
-    "max_tracking_error_px": 56.563,
-    "rmse_tracking_error_px": 40.735,
+    "total_frames": 300,
+    "total_simulation_duration_s": 10.0,
+    "total_wall_duration_s": 0.031105,
+    "average_fps": 9644.7661,
+    "average_frame_time_ms": 0.1037,
+    "average_tracking_error_px": 18.096,
+    "max_tracking_error_px": 56.63,
+    "rmse_tracking_error_px": 23.37,
     "acquisition_time_s": 0.8333,
     "num_target_loss_events": 0,
-    "target_loss_rate_percent": 24.0,
+    "target_loss_rate_percent": 8.0,
     "reacquisition_time_s": null,
-    "lock_retention_rate_percent": 76.0,
+    "lock_retention_rate_percent": 92.0,
     "unresolved_loss_at_end": false,
     "ever_acquired": true,
     "edge_case_notes": []
@@ -60,5 +60,5 @@
     "max_reacquisition_time_s": 1.0,
     "min_lock_retention_rate_percent": 95.0
   },
-  "frame_count_in_log": 100
+  "frame_count_in_log": 300
 }
