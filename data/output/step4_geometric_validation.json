@@ -1,0 +1,222 @@
+{
+  "step": 4,
+  "title": "AI-VISTA Geometric Validation Report",
+  "tolerance_px": 1.0,
+  "max_discrepancy_px": 0.0,
+  "overall_status": "PASS",
+  "states": [
+    {
+      "state_id": "A",
+      "description": "Camera centered on beacon",
+      "beacon_world": [
+        1000.0,
+        1000.0
+      ],
+      "camera_position": [
+        1000.0,
+        1000.0
+      ],
+      "camera_boresight": [
+        1000.0,
+        1000.0
+      ],
+      "pan_deg": 0.0,
+      "tilt_deg": 0.0,
+      "camera_center": [
+        320.0,
+        240.0
+      ],
+      "predicted_sensor": [
+        320.0,
+        240.0
+      ],
+      "error_x": 0.0,
+      "error_y": 0.0,
+      "euclidean_error": 0.0,
+      "inside_fov": true,
+      "measured_sensor": [
+        320.0,
+        240.0
+      ],
+      "discrepancy_px": 0.0,
+      "agreement_pass": true
+    },
+    {
+      "state_id": "B",
+      "description": "Camera translated using WASD (+50 px X, -30 px Y)",
+      "beacon_world": [
+        1000.0,
+        1000.0
+      ],
+      "camera_position": [
+        1050.0,
+        970.0
+      ],
+      "camera_boresight": [
+        1050.0,
+        970.0
+      ],
+      "pan_deg": 0.0,
+      "tilt_deg": 0.0,
+      "camera_center": [
+        320.0,
+        240.0
+      ],
+      "predicted_sensor": [
+        270.0,
+        270.0
+      ],
+      "error_x": -50.0,
+      "error_y": 30.0,
+      "euclidean_error": 58.31,
+      "inside_fov": true,
+      "measured_sensor": [
+        270.0,
+        270.0
+      ],
+      "discrepancy_px": 0.0,
+      "agreement_pass": true
+    },
+    {
+      "state_id": "C",
+      "description": "Camera panned using QE (+0.50 deg pan right)",
+      "beacon_world": [
+        1000.0,
+        1000.0
+      ],
+      "camera_position": [
+        1000.0,
+        1000.0
+      ],
+      "camera_boresight": [
+        1080.0,
+        1000.0
+      ],
+      "pan_deg": 0.5,
+      "tilt_deg": 0.0,
+      "camera_center": [
+        320.0,
+        240.0
+      ],
+      "predicted_sensor": [
+        240.0,
+        240.0
+      ],
+      "error_x": -80.0,
+      "error_y": 0.0,
+      "euclidean_error": 80.0,
+      "inside_fov": true,
+      "measured_sensor": [
+        240.0,
+        240.0
+      ],
+      "discrepancy_px": 0.0,
+      "agreement_pass": true
+    },
+    {
+      "state_id": "D",
+      "description": "Camera tilted using ZX (+0.30 deg tilt up)",
+      "beacon_world": [
+        1000.0,
+        1000.0
+      ],
+      "camera_position": [
+        1000.0,
+        1000.0
+      ],
+      "camera_boresight": [
+        1000.0,
+        952.0
+      ],
+      "pan_deg": 0.0,
+      "tilt_deg": 0.3,
+      "camera_center": [
+        320.0,
+        240.0
+      ],
+      "predicted_sensor": [
+        320.0,
+        288.0
+      ],
+      "error_x": 0.0,
+      "error_y": 48.0,
+      "euclidean_error": 48.0,
+      "inside_fov": true,
+      "measured_sensor": [
+        320.0,
+        288.0
+      ],
+      "discrepancy_px": 0.0,
+      "agreement_pass": true
+    },
+    {
+      "state_id": "E",
+      "description": "Beacon near edge of FOV (Pan +1.85 deg, Tilt -1.35 deg)",
+      "beacon_world": [
+        1000.0,
+        1000.0
+      ],
+      "camera_position": [
+        1000.0,
+        1000.0
+      ],
+      "camera_boresight": [
+        1296.0,
+        1216.0
+      ],
+      "pan_deg": 1.85,
+      "tilt_deg": -1.35,
+      "camera_center": [
+        320.0,
+        240.0
+      ],
+      "predicted_sensor": [
+        24.0,
+        24.0
+      ],
+      "error_x": -296.0,
+      "error_y": -216.0,
+      "euclidean_error": 366.431,
+      "inside_fov": true,
+      "measured_sensor": [
+        24.0,
+        24.0
+      ],
+      "discrepancy_px": 0.0,
+      "agreement_pass": true
+    },
+    {
+      "state_id": "F",
+      "description": "Beacon outside FOV (Camera translated to 1500, 1500)",
+      "beacon_world": [
+        1000.0,
+        1000.0
+      ],
+      "camera_position": [
+        1500.0,
+        1500.0
+      ],
+      "camera_boresight": [
+        1500.0,
+        1500.0
+      ],
+      "pan_deg": 0.0,
+      "tilt_deg": 0.0,
+      "camera_center": [
+        320.0,
+        240.0
+      ],
+      "predicted_sensor": [
+        -180.0,
+        -260.0
+      ],
+      "error_x": -500.0,
+      "error_y": -500.0,
+      "euclidean_error": 707.107,
+      "inside_fov": false,
+      "measured_sensor": null,
+      "discrepancy_px": null,
+      "agreement_pass": true
+    }
+  ]
+}

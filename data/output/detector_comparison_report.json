@@ -1,0 +1,41 @@
+{
+  "generated_at_utc": "2026-09-13T03:51:55.513566+00:00",
+  "configuration": {
+    "trajectory_mode": "circular",
+    "max_frames": 15,
+    "horizontal_fov_deg": 4.0,
+    "vertical_fov_deg": 3.0,
+    "nominal_dt_s": 0.03333333333333333
+  },
+  "baseline": {
+    "detector_name": "BaselineCVDetector",
+    "metrics": {
+      "total_frames": 15,
+      "total_simulation_duration_s": 0.5,
+      "total_wall_duration_s": 0.004043,
+      "average_fps": 3710.1979,
+      "average_frame_time_ms": 0.2695,
+      "average_tracking_error_px": null,
+      "max_tracking_error_px": null,
+      "rmse_tracking_error_px": null,
+      "acquisition_time_s": null,
+      "num_target_loss_events": 0,
+      "target_loss_rate_percent": 100.0,
+      "reacquisition_time_s": null,
+      "lock_retention_rate_percent": 0.0,
+      "unresolved_loss_at_end": false,
+      "ever_acquired": false,
+      "edge_case_notes": [
+        "no_scored_frames_tracking_error_undefined",
+        "target_never_acquired"
+      ]
+    }
+  },
+  "yolo": {
+    "evaluated": false,
+    "backend": null,
+    "weights_path": null,
+    "unavailable_reason": "YOLO detector unavailable -- no usable weights/dependency found. Tried: models/yolov8n.onnx (not found); models/yolov8n.pt (not found). Place a lightweight CPU model at 'models/yolov8n.onnx' (exported from yolov8n.pt via `yolo export model=yolov8n.pt format=onnx opset=12`) or 'models/yolov8n.pt' (requires `pip install ultralytics`), or pass --yolo-weights <path>. Falling back to --detector baseline.",
+    "metrics": null
+  }
+}

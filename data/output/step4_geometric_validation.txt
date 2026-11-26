@@ -1,0 +1,92 @@
+================================================================================
+AI-VISTA STEP 4: GEOMETRIC VALIDATION REPORT
+================================================================================
+Camera Output Resolution : 640 x 480 pixels
+Camera Optical Center    : (320.0, 240.0)
+Maximum Discrepancy      : 0.000 px (Tolerance: 1.0 px)
+Overall Status           : PASS
+
+State A: Camera centered on beacon
+  Camera Position      : (1000.0, 1000.0)
+  Gimbal Pan / Tilt    : +0.00 deg / +0.00 deg
+  Camera Boresight     : (1000.0, 1000.0)
+  Beacon World Pos     : (1000.0, 1000.0)
+  Predicted Sensor     : (320.00, 240.00)
+  Camera Center        : (320.0, 240.0)
+  Error Vector (X, Y)  : (+0.00 px, +0.00 px)
+  Euclidean Pixel Error: 0.00 px
+  Inside FOV           : YES
+  Rendered Sensor Pos  : (320.00, 240.00)
+  Analytical vs Render : 0.000 px
+  State Result         : PASS
+--------------------------------------------------------------------------------
+State B: Camera translated using WASD (+50 px X, -30 px Y)
+  Camera Position      : (1050.0, 970.0)
+  Gimbal Pan / Tilt    : +0.00 deg / +0.00 deg
+  Camera Boresight     : (1050.0, 970.0)
+  Beacon World Pos     : (1000.0, 1000.0)
+  Predicted Sensor     : (270.00, 270.00)
+  Camera Center        : (320.0, 240.0)
+  Error Vector (X, Y)  : (-50.00 px, +30.00 px)
+  Euclidean Pixel Error: 58.31 px
+  Inside FOV           : YES
+  Rendered Sensor Pos  : (270.00, 270.00)
+  Analytical vs Render : 0.000 px
+  State Result         : PASS
+--------------------------------------------------------------------------------
+State C: Camera panned using QE (+0.50 deg pan right)
+  Camera Position      : (1000.0, 1000.0)
+  Gimbal Pan / Tilt    : +0.50 deg / +0.00 deg
+  Camera Boresight     : (1080.0, 1000.0)
+  Beacon World Pos     : (1000.0, 1000.0)
+  Predicted Sensor     : (240.00, 240.00)
+  Camera Center        : (320.0, 240.0)
+  Error Vector (X, Y)  : (-80.00 px, +0.00 px)
+  Euclidean Pixel Error: 80.00 px
+  Inside FOV           : YES
+  Rendered Sensor Pos  : (240.00, 240.00)
+  Analytical vs Render : 0.000 px
+  State Result         : PASS
+--------------------------------------------------------------------------------
+State D: Camera tilted using ZX (+0.30 deg tilt up)
+  Camera Position      : (1000.0, 1000.0)
+  Gimbal Pan / Tilt    : +0.00 deg / +0.30 deg
+  Camera Boresight     : (1000.0, 952.0)
+  Beacon World Pos     : (1000.0, 1000.0)
+  Predicted Sensor     : (320.00, 288.00)
+  Camera Center        : (320.0, 240.0)
+  Error Vector (X, Y)  : (+0.00 px, +48.00 px)
+  Euclidean Pixel Error: 48.00 px
+  Inside FOV           : YES
+  Rendered Sensor Pos  : (320.00, 288.00)
+  Analytical vs Render : 0.000 px
+  State Result         : PASS
+--------------------------------------------------------------------------------
+State E: Beacon near edge of FOV (Pan +1.85 deg, Tilt -1.35 deg)
+  Camera Position      : (1000.0, 1000.0)
+  Gimbal Pan / Tilt    : +1.85 deg / -1.35 deg
+  Camera Boresight     : (1296.0, 1216.0)
+  Beacon World Pos     : (1000.0, 1000.0)
+  Predicted Sensor     : (24.00, 24.00)
+  Camera Center        : (320.0, 240.0)
+  Error Vector (X, Y)  : (-296.00 px, -216.00 px)
+  Euclidean Pixel Error: 366.43 px
+  Inside FOV           : YES
+  Rendered Sensor Pos  : (24.00, 24.00)
+  Analytical vs Render : 0.000 px
+  State Result         : PASS
+--------------------------------------------------------------------------------
+State F: Beacon outside FOV (Camera translated to 1500, 1500)
+  Camera Position      : (1500.0, 1500.0)
+  Gimbal Pan / Tilt    : +0.00 deg / +0.00 deg
+  Camera Boresight     : (1500.0, 1500.0)
+  Beacon World Pos     : (1000.0, 1000.0)
+  Predicted Sensor     : (-180.00, -260.00)
+  Camera Center        : (320.0, 240.0)
+  Error Vector (X, Y)  : (-500.00 px, -500.00 px)
+  Euclidean Pixel Error: 707.11 px
+  Inside FOV           : NO
+  Rendered Sensor Pos  : None (Outside FOV)
+  Analytical vs Render : N/A
+  State Result         : PASS
+--------------------------------------------------------------------------------

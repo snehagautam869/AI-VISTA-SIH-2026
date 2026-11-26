@@ -1,0 +1,15 @@
+# Core mathematical & array computing (simulation coordinate math, geometry)
+numpy>=1.24.0
+
+# Scientific computing (planned for Phase 5/6: statistical filtering, optimization, Kalman kinematics)
+scipy>=1.10.0
+
+# Computer vision & image processing (frame rendering, morphological filtering, video I/O)
+opencv-python>=4.8.0
+
+# Plotting & visualization (planned for Phase 9/10: offline trajectory plots, error convergence curves)
+matplotlib>=3.7.0
+
+# Configuration management (planned for Phase 4+: YAML scenario presets, disturbance profiles)
+pyyaml>=6.0
+

@@ -1,0 +1,388 @@
+{
+  "step": "9B",
+  "title": "AI-VISTA Closed-Loop Failure & Recovery Evaluation Report",
+  "generated_at_utc": "2026-09-12T14:18:15.398557+00:00",
+  "configuration": {
+    "world_size": [
+      2000,
+      2000
+    ],
+    "camera_resolution": [
+      640,
+      480
+    ],
+    "horizontal_fov_deg": 4.0,
+    "vertical_fov_deg": 3.0,
+    "beacon_size_px": 10,
+    "initial_beacon_pos": [
+      1000.0,
+      1000.0
+    ],
+    "initial_camera_pos": [
+      1000.0,
+      1000.0
+    ],
+    "nominal_dt_s": 0.03333333333333333,
+    "detector": "BaselineCVDetector",
+    "tracker": "KalmanTracker (constant-velocity)",
+    "controller": "ServoController + PIDController (pan/tilt)"
+  },
+  "base_seed": 4242,
+  "cases": [
+    {
+      "case_id": "F0_temporary_disappearance",
+      "name": "Temporary beacon disappearance (moved out of FOV, then restored)",
+      "motion_mode": "circular",
+      "covers": [
+        "temporary_beacon_disappearance"
+      ],
+      "fault_events": [
+        {
+          "kind": "occlusion",
+          "start_frame": 80,
+          "end_frame": 110,
+          "params": {}
+        }
+      ],
+      "requested_max_frames": 240,
+      "frames_completed": 240,
+      "total_frames": 240,
+      "detection_rate": 0.775,
+      "lock_retention_rate_percent": 79.58333333333333,
+      "num_target_loss_events": 1,
+      "acquisition_time_s": 0.8333333333333333,
+      "ever_acquired": true,
+      "average_tracking_error_px": 17.93552361303878,
+      "rmse_tracking_error_px": 24.875111176740727,
+      "max_tracking_error_px": 56.56286191363353,
+      "average_fps": 2507.655061135535,
+      "average_frame_time_ms": 0.39877892916706514,
+      "operational": true,
+      "error_message": null,
+      "edge_case_notes": [],
+      "failure_recovery": {
+        "fault_window_start_frame": 80,
+        "fault_window_end_frame": 110,
+        "detection_loss_frames_in_window": 30,
+        "detection_loss_rate_in_window_percent": 100.0,
+        "lock_lost_due_to_fault": true,
+        "loss_event_frame": 85,
+        "recovered": true,
+        "reacquisition_time_s": 0.8333,
+        "recovery_success": true,
+        "pre_fault_avg_tracking_error_px": 42.249,
+        "post_recovery_avg_tracking_error_px": 7.462,
+        "notes": []
+      }
+    },
+    {
+      "case_id": "F1_consecutive_missed_detections",
+      "name": "Consecutive missed detections (total signal blackout)",
+      "motion_mode": "circular",
+      "covers": [
+        "consecutive_missed_detections"
+      ],
+      "fault_events": [
+        {
+          "kind": "blackout",
+          "start_frame": 80,
+          "end_frame": 95,
+          "params": {}
+        }
+      ],
+      "requested_max_frames": 240,
+      "frames_completed": 240,
+      "total_frames": 240,
+      "detection_rate": 0.8375,
+      "lock_retention_rate_percent": 85.83333333333333,
+      "num_target_loss_events": 1,
+      "acquisition_time_s": 0.8333333333333333,
+      "ever_acquired": true,
+      "average_tracking_error_px": 18.615437800361974,
+      "rmse_tracking_error_px": 25.87412167329451,
+      "max_tracking_error_px": 86.22173408304583,
+      "average_fps": 2456.6070056167005,
+      "average_frame_time_ms": 0.4070655166714232,
+      "operational": true,
+      "error_message": null,
+      "edge_case_notes": [],
+      "failure_recovery": {
+        "fault_window_start_frame": 80,
+        "fault_window_end_frame": 95,
+        "detection_loss_frames_in_window": 15,
+        "detection_loss_rate_in_window_percent": 100.0,
+        "lock_lost_due_to_fault": true,
+        "loss_event_frame": 85,
+        "recovered": true,
+        "reacquisition_time_s": 0.3333,
+        "recovery_success": true,
+        "pre_fault_avg_tracking_error_px": 42.249,
+        "post_recovery_avg_tracking_error_px": 7.941,
+        "notes": []
+      }
+    },
+    {
+      "case_id": "F2_noisy_disturbed_frames",
+      "name": "Severe sensor noise burst (degraded, not absent, signal)",
+      "motion_mode": "circular",
+      "covers": [
+        "noisy_disturbed_frames"
+      ],
+      "fault_events": [
+        {
+          "kind": "heavy_noise",
+          "start_frame": 80,
+          "end_frame": 140,
+          "params": {
+            "sigma": 45.0
+          }
+        }
+      ],
+      "requested_max_frames": 240,
+      "frames_completed": 240,
+      "total_frames": 240,
+      "detection_rate": 0.9,
+      "lock_retention_rate_percent": 90.0,
+      "num_target_loss_events": 0,
+      "acquisition_time_s": 0.8333333333333333,
+      "ever_acquired": true,
+      "average_tracking_error_px": 21.179852506631555,
+      "rmse_tracking_error_px": 26.159129930385,
+      "max_tracking_error_px": 56.56286191363353,
+      "average_fps": 2325.982897876628,
+      "average_frame_time_ms": 0.42992577499726775,
+      "operational": true,
+      "error_message": null,
+      "edge_case_notes": [],
+      "failure_recovery": {
+        "fault_window_start_frame": 80,
+        "fault_window_end_frame": 140,
+        "detection_loss_frames_in_window": 0,
+        "detection_loss_rate_in_window_percent": 0.0,
+        "lock_lost_due_to_fault": false,
+        "loss_event_frame": null,
+        "recovered": true,
+        "reacquisition_time_s": null,
+        "recovery_success": true,
+        "pre_fault_avg_tracking_error_px": 42.249,
+        "post_recovery_avg_tracking_error_px": 8.426,
+        "notes": []
+      }
+    },
+    {
+      "case_id": "F3_sudden_target_movement",
+      "name": "Sudden discontinuous target movement (teleport)",
+      "motion_mode": "circular",
+      "covers": [
+        "sudden_target_movement"
+      ],
+      "fault_events": [
+        {
+          "kind": "sudden_jump",
+          "start_frame": 100,
+          "end_frame": -1,
+          "params": {
+            "offset": [
+              600.0,
+              -450.0
+            ]
+          }
+        }
+      ],
+      "requested_max_frames": 240,
+      "frames_completed": 240,
+      "total_frames": 240,
+      "detection_rate": 0.8958,
+      "lock_retention_rate_percent": 90.0,
+      "num_target_loss_events": 0,
+      "acquisition_time_s": 0.8333333333333333,
+      "ever_acquired": true,
+      "average_tracking_error_px": 21.155043538112842,
+      "rmse_tracking_error_px": 26.18871334551855,
+      "max_tracking_error_px": 56.56286191363353,
+      "average_fps": 2719.730666859632,
+      "average_frame_time_ms": 0.3676834666701249,
+      "operational": true,
+      "error_message": null,
+      "edge_case_notes": [],
+      "failure_recovery": {
+        "fault_window_start_frame": 100,
+        "fault_window_end_frame": 101,
+        "detection_loss_frames_in_window": 1,
+        "detection_loss_rate_in_window_percent": 100.0,
+        "lock_lost_due_to_fault": false,
+        "loss_event_frame": null,
+        "recovered": true,
+        "reacquisition_time_s": null,
+        "recovery_success": true,
+        "pre_fault_avg_tracking_error_px": 39.324,
+        "post_recovery_avg_tracking_error_px": 11.221,
+        "notes": []
+      }
+    },
+    {
+      "case_id": "F4_trajectory_change",
+      "name": "Mid-run trajectory change (straight -> figure8)",
+      "motion_mode": "straight",
+      "covers": [
+        "trajectory_changes"
+      ],
+      "fault_events": [
+        {
+          "kind": "trajectory_switch",
+          "start_frame": 100,
+          "end_frame": -1,
+          "params": {
+            "new_mode": "figure8"
+          }
+        }
+      ],
+      "requested_max_frames": 240,
+      "frames_completed": 240,
+      "total_frames": 240,
+      "detection_rate": 1.0,
+      "lock_retention_rate_percent": 100.0,
+      "num_target_loss_events": 0,
+      "acquisition_time_s": 0.03333333333333333,
+      "ever_acquired": true,
+      "average_tracking_error_px": 65.50432949593177,
+      "rmse_tracking_error_px": 95.85406061666663,
+      "max_tracking_error_px": 267.28738342696454,
+      "average_fps": 2648.796356036719,
+      "average_frame_time_ms": 0.3775299666661643,
+      "operational": true,
+      "error_message": null,
+      "edge_case_notes": [],
+      "failure_recovery": {
+        "fault_window_start_frame": 100,
+        "fault_window_end_frame": 101,
+        "detection_loss_frames_in_window": 0,
+        "detection_loss_rate_in_window_percent": 0.0,
+        "lock_lost_due_to_fault": false,
+        "loss_event_frame": null,
+        "recovered": true,
+        "reacquisition_time_s": null,
+        "recovery_success": true,
+        "pre_fault_avg_tracking_error_px": 4.172,
+        "post_recovery_avg_tracking_error_px": 110.071,
+        "notes": []
+      }
+    },
+    {
+      "case_id": "F5_misaligned_initial_camera",
+      "name": "Misaligned/uncalibrated initial camera (cold acquisition off-boresight)",
+      "motion_mode": "circular",
+      "covers": [
+        "misaligned_initial_camera"
+      ],
+      "fault_events": [
+        {
+          "kind": "misaligned_start",
+          "start_frame": 0,
+          "end_frame": -1,
+          "params": {}
+        }
+      ],
+      "requested_max_frames": 240,
+      "frames_completed": 240,
+      "total_frames": 240,
+      "detection_rate": 0.9458,
+      "lock_retention_rate_percent": 94.58333333333333,
+      "num_target_loss_events": 0,
+      "acquisition_time_s": 0.4666666666666666,
+      "ever_acquired": true,
+      "average_tracking_error_px": 13.40424835498848,
+      "rmse_tracking_error_px": 17.008446157217442,
+      "max_tracking_error_px": 39.502285330135116,
+      "average_fps": 2590.7924596434673,
+      "average_frame_time_ms": 0.38598228749577856,
+      "operational": true,
+      "error_message": null,
+      "edge_case_notes": [],
+      "failure_recovery": {
+        "fault_window_start_frame": 0,
+        "fault_window_end_frame": 1,
+        "detection_loss_frames_in_window": 1,
+        "detection_loss_rate_in_window_percent": 100.0,
+        "lock_lost_due_to_fault": false,
+        "loss_event_frame": null,
+        "recovered": true,
+        "reacquisition_time_s": null,
+        "recovery_success": true,
+        "pre_fault_avg_tracking_error_px": null,
+        "post_recovery_avg_tracking_error_px": 13.404,
+        "notes": [
+          "never_locked_before_fault_window"
+        ]
+      }
+    },
+    {
+      "case_id": "F6_combined_disturbance_and_motion",
+      "name": "Combined: severe noise burst overlapping a sudden target movement",
+      "motion_mode": "circular",
+      "covers": [
+        "combined_disturbance_and_motion"
+      ],
+      "fault_events": [
+        {
+          "kind": "heavy_noise",
+          "start_frame": 90,
+          "end_frame": 150,
+          "params": {
+            "sigma": 45.0
+          }
+        },
+        {
+          "kind": "sudden_jump",
+          "start_frame": 110,
+          "end_frame": -1,
+          "params": {
+            "offset": [
+              600.0,
+              -450.0
+            ]
+          }
+        }
+      ],
+      "requested_max_frames": 240,
+      "frames_completed": 240,
+      "total_frames": 240,
+      "detection_rate": 0.8958,
+      "lock_retention_rate_percent": 90.0,
+      "num_target_loss_events": 0,
+      "acquisition_time_s": 0.8333333333333333,
+      "ever_acquired": true,
+      "average_tracking_error_px": 21.19892978439172,
+      "rmse_tracking_error_px": 26.19459941938661,
+      "max_tracking_error_px": 56.56286191363353,
+      "average_fps": 2548.2600639218035,
+      "average_frame_time_ms": 0.39242462500510555,
+      "operational": true,
+      "error_message": null,
+      "edge_case_notes": [],
+      "failure_recovery": {
+        "fault_window_start_frame": 90,
+        "fault_window_end_frame": 150,
+        "detection_loss_frames_in_window": 1,
+        "detection_loss_rate_in_window_percent": 1.667,
+        "lock_lost_due_to_fault": false,
+        "loss_event_frame": null,
+        "recovered": true,
+        "reacquisition_time_s": null,
+        "recovery_success": true,
+        "pre_fault_avg_tracking_error_px": 40.899,
+        "post_recovery_avg_tracking_error_px": 8.093,
+        "notes": []
+      }
+    }
+  ],
+  "summary": {
+    "total_cases": 7,
+    "operational_cases": 7,
+    "non_operational_cases": 0,
+    "cases_with_lock_lost_due_to_fault": 2,
+    "cases_recovered": 7,
+    "recovery_success_rate_percent": 100.0,
+    "mean_reacquisition_time_s": 0.5833
+  }
+}

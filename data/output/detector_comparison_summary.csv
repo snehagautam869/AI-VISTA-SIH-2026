@@ -1,0 +1,3 @@
+detector,evaluated,lock_retention_rate_percent,target_loss_rate_percent,average_tracking_error_px,rmse_tracking_error_px,max_tracking_error_px,acquisition_time_s,reacquisition_time_s,num_target_loss_events,average_fps,average_frame_time_ms
+baseline,True,0.0,100.0,,,,,,0,3710.1979,0.2695
+yolo,False,,,,,,,,,,

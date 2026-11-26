@@ -1,0 +1,120 @@
+{
+  "step": "5A",
+  "title": "Baseline Beacon Detection Report",
+  "detector": "BaselineCVDetector",
+  "scenarios": [
+    {
+      "scenario_id": "1",
+      "scenario_name": "Beacon clearly visible (Centered)",
+      "expected_center": [
+        320.0,
+        240.0
+      ],
+      "result": {
+        "detected": true,
+        "center_x": 320.0,
+        "center_y": 240.0,
+        "bbox": [
+          315,
+          235,
+          326,
+          246
+        ],
+        "confidence": 0.9432,
+        "processing_time_ms": 0.574,
+        "metadata": {
+          "area_pixels": 121.0,
+          "aspect_ratio": 1.0,
+          "peak_intensity": 255,
+          "contours_evaluated": 1
+        }
+      }
+    },
+    {
+      "scenario_id": "2",
+      "scenario_name": "Beacon clearly visible (Displaced)",
+      "expected_center": [
+        270.0,
+        270.0
+      ],
+      "result": {
+        "detected": true,
+        "center_x": 270.0,
+        "center_y": 270.0,
+        "bbox": [
+          265,
+          265,
+          276,
+          276
+        ],
+        "confidence": 0.9432,
+        "processing_time_ms": 0.577,
+        "metadata": {
+          "area_pixels": 121.0,
+          "aspect_ratio": 1.0,
+          "peak_intensity": 255,
+          "contours_evaluated": 1
+        }
+      }
+    },
+    {
+      "scenario_id": "3",
+      "scenario_name": "Beacon near edge of FOV",
+      "expected_center": [
+        24.0,
+        24.0
+      ],
+      "result": {
+        "detected": true,
+        "center_x": 24.0,
+        "center_y": 24.0,
+        "bbox": [
+          19,
+          19,
+          30,
+          30
+        ],
+        "confidence": 0.9432,
+        "processing_time_ms": 0.689,
+        "metadata": {
+          "area_pixels": 121.0,
+          "aspect_ratio": 1.0,
+          "peak_intensity": 255,
+          "contours_evaluated": 1
+        }
+      }
+    },
+    {
+      "scenario_id": "4",
+      "scenario_name": "Beacon outside FOV",
+      "expected_center": null,
+      "result": {
+        "detected": false,
+        "center_x": null,
+        "center_y": null,
+        "bbox": null,
+        "confidence": 0.0,
+        "processing_time_ms": 0.567,
+        "metadata": {
+          "reason": "No high-intensity contours found above threshold"
+        }
+      }
+    },
+    {
+      "scenario_id": "5",
+      "scenario_name": "Empty image (no beacon)",
+      "expected_center": null,
+      "result": {
+        "detected": false,
+        "center_x": null,
+        "center_y": null,
+        "bbox": null,
+        "confidence": 0.0,
+        "processing_time_ms": 0.252,
+        "metadata": {
+          "reason": "No high-intensity contours found above threshold"
+        }
+      }
+    }
+  ]
+}

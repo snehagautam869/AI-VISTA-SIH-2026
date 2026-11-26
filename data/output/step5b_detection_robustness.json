@@ -1,0 +1,448 @@
+{
+  "step": "5B",
+  "title": "Baseline Detector Robustness Evaluation Report",
+  "detector": "BaselineCVDetector",
+  "seed": 42,
+  "pinned_parameters": {
+    "gaussian_noise": {
+      "low_sigma": 5.0,
+      "medium_sigma": 15.0,
+      "high_sigma": 30.0
+    },
+    "brightness": {
+      "dimmer_delta": -50.0,
+      "brighter_delta": 50.0
+    },
+    "contrast": {
+      "reduced_factor": 0.6,
+      "increased_factor": 1.4
+    },
+    "gaussian_blur": {
+      "ksize": 5,
+      "sigma": 1.5
+    }
+  },
+  "summary": {
+    "total_cases": 13,
+    "positive_cases": 11,
+    "negative_cases": 2,
+    "true_positives": 9,
+    "false_negatives_missed_detections": 2,
+    "false_positives": 0,
+    "true_negatives_correct_rejections": 2,
+    "detection_rate": 0.8182,
+    "false_positive_rate": 0.0,
+    "mean_centroid_error_px": 0.006,
+    "max_centroid_error_px": 0.056,
+    "mean_confidence": 0.9167,
+    "mean_latency_ms": 0.323
+  },
+  "cases": [
+    {
+      "case_id": "1",
+      "case_name": "Clean - beacon near center",
+      "group": "clean",
+      "expects_detection": true,
+      "expected_center": [
+        320.0,
+        240.0
+      ],
+      "disturbance": null,
+      "result": {
+        "detected": true,
+        "center_x": 320.0,
+        "center_y": 240.0,
+        "bbox": [
+          315,
+          235,
+          326,
+          246
+        ],
+        "confidence": 0.9432,
+        "processing_time_ms": 0.654,
+        "metadata": {
+          "area_pixels": 121.0,
+          "aspect_ratio": 1.0,
+          "peak_intensity": 255,
+          "contours_evaluated": 1
+        }
+      },
+      "outcome": "true_positive",
+      "centroid_error_px": 0.0
+    },
+    {
+      "case_id": "2",
+      "case_name": "Clean - beacon displaced",
+      "group": "clean",
+      "expects_detection": true,
+      "expected_center": [
+        270.0,
+        270.0
+      ],
+      "disturbance": null,
+      "result": {
+        "detected": true,
+        "center_x": 270.0,
+        "center_y": 270.0,
+        "bbox": [
+          265,
+          265,
+          276,
+          276
+        ],
+        "confidence": 0.9432,
+        "processing_time_ms": 0.307,
+        "metadata": {
+          "area_pixels": 121.0,
+          "aspect_ratio": 1.0,
+          "peak_intensity": 255,
+          "contours_evaluated": 1
+        }
+      },
+      "outcome": "true_positive",
+      "centroid_error_px": 0.0
+    },
+    {
+      "case_id": "3",
+      "case_name": "Beacon near FOV edge",
+      "group": "geometry",
+      "expects_detection": true,
+      "expected_center": [
+        24.0,
+        24.0
+      ],
+      "disturbance": null,
+      "result": {
+        "detected": true,
+        "center_x": 24.0,
+        "center_y": 24.0,
+        "bbox": [
+          19,
+          19,
+          30,
+          30
+        ],
+        "confidence": 0.9432,
+        "processing_time_ms": 0.296,
+        "metadata": {
+          "area_pixels": 121.0,
+          "aspect_ratio": 1.0,
+          "peak_intensity": 255,
+          "contours_evaluated": 1
+        }
+      },
+      "outcome": "true_positive",
+      "centroid_error_px": 0.0
+    },
+    {
+      "case_id": "4",
+      "case_name": "Beacon outside FOV",
+      "group": "negative",
+      "expects_detection": false,
+      "expected_center": null,
+      "disturbance": null,
+      "result": {
+        "detected": false,
+        "center_x": null,
+        "center_y": null,
+        "bbox": null,
+        "confidence": 0.0,
+        "processing_time_ms": 0.195,
+        "metadata": {
+          "reason": "No high-intensity contours found above threshold"
+        }
+      },
+      "outcome": "true_negative",
+      "centroid_error_px": null
+    },
+    {
+      "case_id": "5",
+      "case_name": "No-beacon (blank) image",
+      "group": "negative",
+      "expects_detection": false,
+      "expected_center": null,
+      "disturbance": null,
+      "result": {
+        "detected": false,
+        "center_x": null,
+        "center_y": null,
+        "bbox": null,
+        "confidence": 0.0,
+        "processing_time_ms": 0.409,
+        "metadata": {
+          "reason": "No high-intensity contours found above threshold"
+        }
+      },
+      "outcome": "true_negative",
+      "centroid_error_px": null
+    },
+    {
+      "case_id": "6",
+      "case_name": "Gaussian noise - low (sigma=5)",
+      "group": "noise",
+      "expects_detection": true,
+      "expected_center": [
+        320.0,
+        240.0
+      ],
+      "disturbance": {
+        "type": "gaussian_noise",
+        "sigma": 5.0,
+        "seed": 42
+      },
+      "result": {
+        "detected": true,
+        "center_x": 320.0,
+        "center_y": 240.0,
+        "bbox": [
+          315,
+          235,
+          326,
+          246
+        ],
+        "confidence": 0.9432,
+        "processing_time_ms": 0.274,
+        "metadata": {
+          "area_pixels": 121.0,
+          "aspect_ratio": 1.0,
+          "peak_intensity": 255,
+          "contours_evaluated": 1
+        }
+      },
+      "outcome": "true_positive",
+      "centroid_error_px": 0.0
+    },
+    {
+      "case_id": "7",
+      "case_name": "Gaussian noise - medium (sigma=15)",
+      "group": "noise",
+      "expects_detection": true,
+      "expected_center": [
+        320.0,
+        240.0
+      ],
+      "disturbance": {
+        "type": "gaussian_noise",
+        "sigma": 15.0,
+        "seed": 43
+      },
+      "result": {
+        "detected": true,
+        "center_x": 320.0,
+        "center_y": 240.0,
+        "bbox": [
+          315,
+          235,
+          326,
+          246
+        ],
+        "confidence": 0.9432,
+        "processing_time_ms": 0.327,
+        "metadata": {
+          "area_pixels": 121.0,
+          "aspect_ratio": 1.0,
+          "peak_intensity": 255,
+          "contours_evaluated": 3
+        }
+      },
+      "outcome": "true_positive",
+      "centroid_error_px": 0.0
+    },
+    {
+      "case_id": "8",
+      "case_name": "Gaussian noise - high (sigma=30)",
+      "group": "noise",
+      "expects_detection": true,
+      "expected_center": [
+        320.0,
+        240.0
+      ],
+      "disturbance": {
+        "type": "gaussian_noise",
+        "sigma": 30.0,
+        "seed": 44
+      },
+      "result": {
+        "detected": true,
+        "center_x": 319.953,
+        "center_y": 240.03,
+        "bbox": [
+          315,
+          235,
+          326,
+          246
+        ],
+        "confidence": 0.9432,
+        "processing_time_ms": 0.379,
+        "metadata": {
+          "area_pixels": 121.0,
+          "aspect_ratio": 1.0,
+          "peak_intensity": 255,
+          "contours_evaluated": 10
+        }
+      },
+      "outcome": "true_positive",
+      "centroid_error_px": 0.056
+    },
+    {
+      "case_id": "9",
+      "case_name": "Brightness - dimmer (delta=-50)",
+      "group": "brightness",
+      "expects_detection": true,
+      "expected_center": [
+        320.0,
+        240.0
+      ],
+      "disturbance": {
+        "type": "brightness",
+        "delta": -50.0
+      },
+      "result": {
+        "detected": false,
+        "center_x": null,
+        "center_y": null,
+        "bbox": null,
+        "confidence": 0.0,
+        "processing_time_ms": 0.272,
+        "metadata": {
+          "reason": "No high-intensity contours found above threshold"
+        }
+      },
+      "outcome": "false_negative",
+      "centroid_error_px": null
+    },
+    {
+      "case_id": "10",
+      "case_name": "Brightness - brighter (delta=+50)",
+      "group": "brightness",
+      "expects_detection": true,
+      "expected_center": [
+        320.0,
+        240.0
+      ],
+      "disturbance": {
+        "type": "brightness",
+        "delta": 50.0
+      },
+      "result": {
+        "detected": true,
+        "center_x": 320.0,
+        "center_y": 240.0,
+        "bbox": [
+          306,
+          226,
+          335,
+          255
+        ],
+        "confidence": 0.7002,
+        "processing_time_ms": 0.298,
+        "metadata": {
+          "area_pixels": 841.0,
+          "aspect_ratio": 1.0,
+          "peak_intensity": 255,
+          "contours_evaluated": 1
+        }
+      },
+      "outcome": "true_positive",
+      "centroid_error_px": 0.0
+    },
+    {
+      "case_id": "11",
+      "case_name": "Contrast - reduced (factor=0.6)",
+      "group": "contrast",
+      "expects_detection": true,
+      "expected_center": [
+        320.0,
+        240.0
+      ],
+      "disturbance": {
+        "type": "contrast",
+        "factor": 0.6
+      },
+      "result": {
+        "detected": false,
+        "center_x": null,
+        "center_y": null,
+        "bbox": null,
+        "confidence": 0.0,
+        "processing_time_ms": 0.217,
+        "metadata": {
+          "reason": "No high-intensity contours found above threshold"
+        }
+      },
+      "outcome": "false_negative",
+      "centroid_error_px": null
+    },
+    {
+      "case_id": "12",
+      "case_name": "Contrast - increased (factor=1.4)",
+      "group": "contrast",
+      "expects_detection": true,
+      "expected_center": [
+        320.0,
+        240.0
+      ],
+      "disturbance": {
+        "type": "contrast",
+        "factor": 1.4
+      },
+      "result": {
+        "detected": true,
+        "center_x": 320.0,
+        "center_y": 240.0,
+        "bbox": [
+          315,
+          235,
+          326,
+          246
+        ],
+        "confidence": 0.9432,
+        "processing_time_ms": 0.29,
+        "metadata": {
+          "area_pixels": 121.0,
+          "aspect_ratio": 1.0,
+          "peak_intensity": 255,
+          "contours_evaluated": 1
+        }
+      },
+      "outcome": "true_positive",
+      "centroid_error_px": 0.0
+    },
+    {
+      "case_id": "13",
+      "case_name": "Gaussian blur (ksize=5, sigma=1.5)",
+      "group": "blur",
+      "expects_detection": true,
+      "expected_center": [
+        320.0,
+        240.0
+      ],
+      "disturbance": {
+        "type": "gaussian_blur",
+        "ksize": 5,
+        "sigma": 1.5
+      },
+      "result": {
+        "detected": true,
+        "center_x": 320.0,
+        "center_y": 240.0,
+        "bbox": [
+          316,
+          236,
+          325,
+          245
+        ],
+        "confidence": 0.9481,
+        "processing_time_ms": 0.279,
+        "metadata": {
+          "area_pixels": 81.0,
+          "aspect_ratio": 1.0,
+          "peak_intensity": 255,
+          "contours_evaluated": 1
+        }
+      },
+      "outcome": "true_positive",
+      "centroid_error_px": 0.0
+    }
+  ]
+}
